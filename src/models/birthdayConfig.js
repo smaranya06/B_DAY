@@ -1,0 +1,40 @@
+export const BIRTHDAY_CONFIG = {
+  secretPassword: '10122005',
+  wrongPasswordMessage: 'incorrect password its ur birthday friend',
+  forUsPassword: '27052023',
+  forUsWrongMessage: 'Incorrect password',
+  forUsVideoSrc: '/for-us-video.mp4',
+  forUsSecondVideoSrc: '/for-us-video-2.mp4',
+  forUsLoveNote: {
+    badge: '3+ Years of Us • Since 27.05.2023',
+    title: 'For My Puchku, Ankita ❤️',
+    paragraphs: [
+      'Happy 21st Birthday, my Puchku. More than three years together and somehow you still give me the exact same butterflies I got on day one. From our very first conversations to building a whole world of our own, loving you has been the best and easiest part of my life.',
+      'And honestly, half of our love story is pure comedy—your fake angry faces that last barely ten seconds, us fighting over the dumbest things and then laughing two minutes later, stealing bites of each other’s food, and cracking inside jokes that make zero sense to anyone else. Every silly moment with you turns into my favorite memory.',
+      'Thank you for being my safe place, my favorite distraction, and my forever person through all the ups and downs over these three plus years. No matter how much time passes, you will always be my little Puchku.',
+    ],
+    bengaliRhymeTag: '💌 Puchu • For My Puchku',
+    bengaliRhymeBangla: [
+      'আমার পরান যাহা চায়',
+      'তুমি তাই, তুমি তাই গো।',
+      'তোমা ছাড়া আর এ জগতে',
+      'মোর কেহ নাই, কিছু নাই গো ॥',
+    ],
+    signOff: 'Forever yours — Happy Birthday, Puchku 💛',
+  },
+  recipientName: 'Ankita',
+  headlineScript: 'Happy Birthday',
+  milestoneAge: '21',
+  galleryPhotos: [
+    '/photos/family-1.jpg',
+    '/photos/family-2.jpg',
+    '/photos/family-3.jpg',
+    '/photos/family-4.jpg',
+  ],
+  galleryIntervalMs: 3000,
+  videoSrc: '/ankita-birthday.mp4',
+  defaultSoundOn: true,
+  wishNoteTitle: 'For You, Ankita 🎂',
+  wishNoteText:
+    'Happy 21st Birthday, Ankita! Honestly, I am so glad to have you in my life. You always know how to make normal days feel fun and make everyone around you smile without even trying. Thank you for all the good talks, random jokes, and memories we have shared so far. Now that you are turning 21, I really hope this year gives you everything you have been working and wishing for. Stay happy, stay healthy, and never change the way you care about people. Enjoy your day to the fullest, eat lots of cake, and have the best birthday ever!',
+};

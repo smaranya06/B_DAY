@@ -1,0 +1,1469 @@
+:root {
+  --font-display: 'Fredoka', 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-script: 'Dancing Script', 'Fredoka', cursive;
+  --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+  --ink: #f8fafc;
+  --pink: #ff4d8d;
+  --gold: #ffd166;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: #0f0c29;
+  overflow: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.app-shell {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.duck-3d-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.duck-3d-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.app-foreground {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100dvh;
+  pointer-events: none;
+}
+
+/* 3D Frosted Twilight Password Gate */
+.gate-wrapper {
+  height: 100dvh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(18px, 4vh, 42px) 14px 160px;
+  perspective: 1100px;
+  pointer-events: none;
+}
+
+.gate-card-3d {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 390px;
+  background: rgba(19, 14, 46, 0.64);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(255, 209, 102, 0.38);
+  border-radius: 26px;
+  padding: 24px 22px 22px;
+  text-align: center;
+  transform-style: preserve-3d;
+  box-shadow:
+    0 28px 65px rgba(8, 5, 24, 0.55),
+    0 0 36px rgba(255, 77, 141, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  animation: float3DIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (max-width: 480px) {
+  .gate-card-3d {
+    padding: 18px 16px;
+    border-radius: 22px;
+  }
+  .gate-title {
+    font-size: 1.45rem;
+    margin: 10px 0 14px;
+  }
+}
+
+.gate-card-3d.shake {
+  animation: cardShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.gate-card-3d.unlocking {
+  transform: translateY(-20px) rotateX(12deg) scale(1.04);
+  opacity: 0;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+@keyframes float3DIn {
+  from {
+    opacity: 0;
+    transform: translateY(28px) rotateX(-14deg) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes cardShake {
+  10%, 90% { transform: translateX(-5px) rotateY(-3deg); }
+  20%, 80% { transform: translateX(7px) rotateY(3deg); }
+  30%, 50%, 70% { transform: translateX(-9px) rotateY(-3deg); }
+  40%, 60% { transform: translateX(9px) rotateY(3deg); }
+}
+
+.gate-badge {
+  display: inline-block;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(255, 209, 102, 0.16);
+  color: #ffd166;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.84rem;
+  border: 1px solid rgba(255, 209, 102, 0.42);
+}
+
+.gate-title {
+  margin: 12px 0 16px;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffffff 0%, #ffd166 55%, #ff7eb3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.password-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  border-radius: 16px;
+  padding: 5px 10px 5px 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.password-input-wrap:focus-within {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(255, 209, 102, 0.2);
+}
+
+.password-input-wrap.has-error {
+  border-color: #fb7185;
+  box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.22);
+}
+
+.input-icon {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.password-input-wrap input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+  padding: 9px 0;
+}
+
+.password-input-wrap input::placeholder {
+  letter-spacing: normal;
+  color: rgba(248, 250, 252, 0.55);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.toggle-vis-btn {
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+
+.toggle-vis-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.error-banner {
+  background: rgba(225, 29, 72, 0.24);
+  border: 1px solid rgba(251, 113, 133, 0.55);
+  color: #ffe4e6;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.unlock-btn {
+  width: 100%;
+  border: none;
+  border-radius: 16px;
+  padding: 13px 20px;
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: #1e1035;
+  background: linear-gradient(135deg, #ffd166 0%, #ff7eb3 100%);
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(255, 126, 179, 0.34);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.unlock-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(255, 209, 102, 0.42);
+}
+
+/* Next page: Full-Screen Scrollable 3D Arch -> Full-Screen Looping Video */
+.birthday-scroll-container {
+  width: 100vw;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.birthday-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.arch-hero-section {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  scroll-snap-align: start;
+  overflow: hidden;
+  cursor: pointer;
+  animation: fadeArchIn 0.75s ease both;
+}
+
+@keyframes fadeArchIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.arch-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.arch-3d-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Crystal-clear, responsive glowing Happy Birthday Ankita banner */
+.neon-birthday-banner {
+  position: absolute;
+  top: clamp(18px, 6.5dvh, 72px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+  width: 92vw;
+  padding: 10px 18px 12px;
+  border-radius: 28px;
+  background: radial-gradient(ellipse at center, rgba(28, 16, 5, 0.56) 0%, rgba(28, 16, 5, 0) 74%);
+}
+
+.neon-script-line {
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 8.2vw, 4.9rem);
+  line-height: 1.05;
+  color: #fffef6;
+  letter-spacing: 0.01em;
+  text-shadow:
+    0 2px 6px rgba(32, 16, 2, 0.95),
+    0 0 14px rgba(255, 232, 160, 0.95),
+    0 0 32px rgba(255, 190, 68, 0.85);
+}
+
+.neon-name-line {
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 6vw, 3.35rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffe28a;
+  text-shadow:
+    0 2px 8px rgba(32, 16, 2, 0.95),
+    0 0 18px rgba(255, 208, 100, 0.95),
+    0 0 36px rgba(255, 155, 45, 0.8);
+}
+
+.hero-bottom-controls {
+  position: absolute;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.scroll-down-pill,
+.reopen-note-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(24, 15, 6, 0.74);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 214, 102, 0.5);
+  color: #ffe8a3;
+  font-family: var(--font-display);
+  font-size: clamp(0.8rem, 2.5vw, 0.92rem);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.scroll-down-pill {
+  animation: bouncePill 2s ease-in-out infinite;
+}
+
+.reopen-note-pill {
+  background: linear-gradient(135deg, rgba(255, 209, 102, 0.92), rgba(255, 159, 28, 0.92));
+  color: #211204;
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+@keyframes bouncePill {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Section 3: Full-Screen 100-Word Birthday Wish Note (after scrolling past the video) */
+.wish-note-section {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 209, 102, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(255, 126, 179, 0.14) 0%, transparent 48%),
+    linear-gradient(160deg, #160d04 0%, #251507 52%, #110903 100%);
+  overflow: hidden;
+}
+
+.wish-note-card {
+  width: 100%;
+  max-width: 640px;
+  background: linear-gradient(155deg, rgba(42, 25, 9, 0.88), rgba(22, 13, 5, 0.92));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(255, 214, 102, 0.55);
+  border-radius: 30px;
+  padding: clamp(22px, 4vw, 34px) clamp(20px, 4.5vw, 36px);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.65),
+    0 0 46px rgba(255, 196, 70, 0.2),
+    inset 0 1px 0 rgba(255, 240, 190, 0.25);
+}
+
+.wish-note-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.wish-note-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 209, 102, 0.16);
+  border: 1px solid rgba(255, 209, 102, 0.45);
+  color: #ffd97d;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.wish-note-age {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffd166, #ff9f1c);
+  color: #211204;
+}
+
+.wish-note-heading {
+  margin: 0 0 14px;
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 6vw, 3.1rem);
+  line-height: 1.1;
+  color: #fff6dc;
+  text-shadow: 0 0 22px rgba(255, 208, 100, 0.55);
+}
+
+.wish-note-body {
+  margin: 0 0 22px;
+  color: #fff8e8;
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 2.5vw, 1.12rem);
+  font-weight: 600;
+  line-height: 1.72;
+  letter-spacing: 0.01em;
+}
+
+.wish-note-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Little bottom-right "for us" button on the note page */
+.for-us-little-btn {
+  position: absolute;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: 18px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 214, 102, 0.32);
+  color: rgba(255, 232, 163, 0.85);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.for-us-little-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 214, 102, 0.2);
+  color: #fff8e8;
+}
+
+/* "For Us" Password Popup Modal */
+.for-us-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(5, 3, 2, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  animation: fadeArchIn 0.25s ease both;
+}
+
+.for-us-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 370px;
+  background: rgba(24, 16, 8, 0.92);
+  border: 1.5px solid rgba(255, 209, 102, 0.45);
+  border-radius: 26px;
+  padding: 28px 24px 24px;
+  text-align: center;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+}
+
+.for-us-modal-card.shake {
+  animation: cardShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.for-us-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 214, 102, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffe8a3;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.for-us-badge {
+  display: inline-block;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(255, 209, 102, 0.14);
+  border: 1px solid rgba(255, 209, 102, 0.36);
+  color: #ffd166;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.for-us-title {
+  margin: 12px 0 16px;
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: #fff8e8;
+}
+
+/* Full-Screen Black Video Page for Us (2 scrollable videos) */
+.for-us-black-page {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  background: #000000;
+  overflow: hidden;
+  animation: fadeArchIn 0.45s ease both;
+}
+
+.for-us-scroll-container {
+  width: 100vw;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.for-us-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.for-us-video-section {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  scroll-snap-align: start;
+  background: #000000;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.for-us-video-player {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transform: translateZ(0);
+}
+
+.for-us-controls-bar {
+  position: absolute;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: max-content;
+  max-width: 94vw;
+}
+
+.for-us-back-btn {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.8);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.for-us-back-btn:hover {
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Slide 3 inside For Us: Romantic Love Note + Puchku Bengali Rhyme */
+.for-us-note-section {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 58px 16px 32px;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255, 77, 141, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(255, 209, 102, 0.14) 0%, transparent 48%),
+    linear-gradient(165deg, #070306 0%, #160710 52%, #050204 100%);
+  overflow-y: auto;
+}
+
+.for-us-note-card {
+  width: 100%;
+  max-width: 650px;
+  background: linear-gradient(155deg, rgba(28, 10, 20, 0.88), rgba(12, 5, 9, 0.94));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(255, 126, 179, 0.42);
+  border-radius: 30px;
+  padding: clamp(22px, 4vw, 34px) clamp(18px, 4.5vw, 34px);
+  box-shadow:
+    0 28px 75px rgba(0, 0, 0, 0.78),
+    0 0 48px rgba(255, 77, 141, 0.18),
+    inset 0 1px 0 rgba(255, 210, 230, 0.2);
+}
+
+.for-us-note-top {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.for-us-love-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 77, 141, 0.16);
+  border: 1px solid rgba(255, 126, 179, 0.42);
+  color: #ff9ec4;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.for-us-note-heading {
+  margin: 0 0 16px;
+  text-align: center;
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: clamp(2.15rem, 6.5vw, 3.2rem);
+  line-height: 1.1;
+  color: #fff2f7;
+  text-shadow: 0 0 24px rgba(255, 110, 165, 0.55);
+}
+
+.for-us-note-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.for-us-note-paragraphs p {
+  margin: 0;
+  color: #fdecf3;
+  font-family: var(--font-body);
+  font-size: clamp(0.94rem, 2.4vw, 1.04rem);
+  font-weight: 600;
+  line-height: 1.66;
+}
+
+.for-us-rhyme-box {
+  background: linear-gradient(135deg, rgba(255, 77, 141, 0.13), rgba(255, 209, 102, 0.1));
+  border: 1px dashed rgba(255, 180, 210, 0.45);
+  border-radius: 20px;
+  padding: 16px 18px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.for-us-rhyme-tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #ffd166;
+  letter-spacing: 0.04em;
+}
+
+.for-us-bangla-lines p {
+  margin: 3px 0;
+  color: #fff8eb;
+  font-size: clamp(1.02rem, 2.7vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.for-us-signoff {
+  margin: 0 0 18px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: #ffd166;
+}
+
+.for-us-note-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Cut Cake Button on Happy Birthday Ankita Page */
+.cut-cake-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffd166, #ff9f1c);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  color: #211204;
+  font-family: var(--font-display);
+  font-size: clamp(0.8rem, 2.5vw, 0.92rem);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(255, 190, 68, 0.36);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cut-cake-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(255, 190, 68, 0.48);
+}
+
+/* Interactive 21 Cake Cutting Ceremony Modal */
+.cake-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(8, 5, 2, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeArchIn 0.3s ease both;
+}
+
+.cake-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(160deg, rgba(36, 22, 8, 0.96), rgba(18, 10, 4, 0.98));
+  border: 1.5px solid rgba(255, 214, 102, 0.55);
+  border-radius: 30px;
+  padding: 24px 22px 22px;
+  text-align: center;
+  box-shadow:
+    0 28px 75px rgba(0, 0, 0, 0.8),
+    0 0 46px rgba(255, 190, 68, 0.22);
+}
+
+.cake-modal-title {
+  margin: 10px 0 6px;
+  font-family: var(--font-script);
+  font-size: clamp(1.85rem, 6vw, 2.5rem);
+  font-weight: 700;
+  color: #fff6dc;
+  text-shadow: 0 0 18px rgba(255, 208, 100, 0.55);
+}
+
+.cake-ceremony-stage {
+  position: relative;
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 14px;
+  margin: 4px 0 14px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Wind Blowing Streaks */
+.wind-gust-layer {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  height: 90px;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.wind-streak {
+  position: absolute;
+  left: -120px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 250, 230, 0.85), transparent);
+  animation: windSweep 0.75s ease-out forwards;
+}
+
+.wind-streak.w1 { top: 22px; width: 140px; }
+.wind-streak.w2 { top: 42px; width: 170px; animation-delay: 0.08s; }
+.wind-streak.w3 { top: 62px; width: 130px; animation-delay: 0.16s; }
+
+@keyframes windSweep {
+  from { transform: translateX(0); opacity: 0.9; }
+  to { transform: translateX(480px); opacity: 0; }
+}
+
+/* Animated Cake Knife */
+.cake-knife-wrap {
+  position: absolute;
+  top: 20px;
+  right: -190px;
+  width: 155px;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+  transform: rotate(-18deg);
+  transition: opacity 0.25s ease;
+}
+
+.cake-knife-wrap.cutting {
+  opacity: 1;
+  animation: knifeSliceAnim 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cake-knife-wrap.cut-done {
+  opacity: 0;
+  transform: translate(-115px, 140px) rotate(-8deg);
+  transition: opacity 0.35s ease;
+}
+
+@keyframes knifeSliceAnim {
+  0% {
+    transform: translate(0, 0) rotate(-22deg);
+  }
+  35% {
+    transform: translate(-145px, 42px) rotate(-14deg);
+  }
+  75% {
+    transform: translate(-160px, 148px) rotate(-4deg);
+  }
+  100% {
+    transform: translate(-150px, 128px) rotate(-8deg);
+  }
+}
+
+.cake-knife-svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+}
+
+/* "21" Letter/Number Candles */
+.candles-21-row {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: -8px;
+}
+
+.candle-21-unit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.candle-21-flame {
+  width: 18px;
+  height: 28px;
+  margin-bottom: 2px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 50% 70%, #ffffff 0%, #ffd166 48%, #ff6b00 100%);
+  box-shadow:
+    0 0 16px #ffb703,
+    0 0 32px rgba(255, 165, 0, 0.8);
+  animation: candle21Flicker 0.55s ease-in-out infinite alternate;
+}
+
+.candle-21-flame.f-1 {
+  animation-delay: 0.18s;
+}
+
+@keyframes candle21Flicker {
+  from { transform: scale(1) rotate(-4deg); }
+  to { transform: scale(1.09, 0.93) rotate(4deg); }
+}
+
+.candle-21-smoke {
+  position: absolute;
+  top: -22px;
+  width: 10px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(245, 240, 230, 0.52);
+  filter: blur(3px);
+  animation: smokeCurlUp 1.5s ease-out forwards;
+}
+
+@keyframes smokeCurlUp {
+  0% { opacity: 0.85; transform: translateY(8px) scale(0.8); }
+  100% { opacity: 0; transform: translateY(-34px) translateX(10px) scale(2.1); }
+}
+
+.candle-21-wick {
+  width: 3px;
+  height: 8px;
+  background: #4b3621;
+  border-radius: 2px;
+}
+
+.candle-21-digit {
+  font-family: var(--font-display);
+  font-size: 3.1rem;
+  font-weight: 700;
+  line-height: 0.88;
+  background: linear-gradient(180deg, #fff5cc 0%, #ffd166 45%, #e67e22 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+}
+
+/* Luxury 2-Tier Cake + Cut Slice Wedge */
+.luxury-cake-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cake-main-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.luxury-tier-top {
+  position: relative;
+  width: 162px;
+  height: 54px;
+  border-radius: 14px 14px 6px 6px;
+  background: linear-gradient(180deg, #ff9ebb 0%, #ff6b9d 100%);
+  box-shadow: inset 0 -6px 0 rgba(160, 24, 78, 0.22);
+  overflow: hidden;
+}
+
+.luxury-tier-bottom {
+  position: relative;
+  width: 224px;
+  height: 68px;
+  margin-top: -2px;
+  border-radius: 14px 14px 10px 10px;
+  background: linear-gradient(180deg, #ffe39f 0%, #f59e0b 100%);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow: inset 0 -8px 0 rgba(146, 64, 14, 0.25);
+}
+
+.tier-icing-drips {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: #fff9ee;
+  border-radius: 14px 14px 0 0;
+}
+
+.tier-icing-drips .drip {
+  position: absolute;
+  top: 12px;
+  width: 18px;
+  height: 16px;
+  border-radius: 0 0 999px 999px;
+  background: #fff9ee;
+}
+
+.drip.d1 { left: 12px; height: 14px; }
+.drip.d2 { left: 46px; height: 21px; }
+.drip.d3 { left: 82px; height: 15px; }
+.drip.d4 { left: 118px; height: 22px; }
+.drip.d5 { left: 144px; height: 13px; }
+.tier-icing-drips.bottom .drip.d5 { left: 160px; height: 19px; }
+.tier-icing-drips.bottom .drip.d6 { left: 194px; height: 15px; }
+
+.cake-sprinkles span {
+  position: absolute;
+  width: 8px;
+  height: 3.5px;
+  border-radius: 999px;
+  top: 6px;
+}
+.cake-sprinkles span:nth-child(1) { left: 22px; background: #ff4d8d; transform: rotate(22deg); }
+.cake-sprinkles span:nth-child(2) { left: 52px; background: #38bdf8; transform: rotate(-18deg); }
+.cake-sprinkles span:nth-child(3) { left: 82px; background: #ffd166; transform: rotate(35deg); }
+.cake-sprinkles span:nth-child(4) { left: 110px; background: #34d399; transform: rotate(-28deg); }
+.cake-sprinkles span:nth-child(5) { left: 138px; background: #a855f7; transform: rotate(15deg); }
+
+.cake-ankita-ribbon {
+  z-index: 2;
+  margin-top: 10px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.88);
+  color: #7c2d12;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.cake-cut-seam {
+  position: absolute;
+  top: 0;
+  left: 62%;
+  width: 3px;
+  height: 120px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 214, 102, 0.6));
+  box-shadow: 0 0 12px rgba(255, 232, 160, 0.9);
+  z-index: 5;
+  animation: fadeArchIn 0.25s ease both;
+}
+
+/* Separating Cake Slice */
+.cake-cut-slice {
+  position: absolute;
+  bottom: 22px;
+  right: 26px;
+  width: 46px;
+  height: 62px;
+  border-radius: 6px 10px 6px 4px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 245, 220, 0.7);
+  opacity: 0;
+  transform: translate(0, 0) scale(0.92);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  z-index: 6;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+}
+
+.cake-cut-slice.pulled-out {
+  opacity: 1;
+  transform: translate(42px, 10px) rotate(6deg) scale(1);
+}
+
+.slice-top-frosting {
+  height: 12px;
+  background: #fff9ee;
+}
+
+.slice-sponge-layer {
+  height: 19px;
+  background: #fbbf24;
+}
+
+.slice-cream-layer {
+  height: 12px;
+  background: #ff8fab;
+}
+
+.luxury-cake-plate {
+  width: 268px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff7df 0%, #d4a03a 100%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.luxury-cake-pedestal {
+  width: 72px;
+  height: 16px;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(180deg, #b88424, #7c5310);
+}
+
+.cake-slice-sparkles {
+  position: absolute;
+  inset: 16px 24px auto;
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.65rem;
+  pointer-events: none;
+  animation: notePopIn 0.45s ease both;
+}
+
+.cake-modal-actions {
+  display: flex;
+  justify-content: center;
+  min-height: 48px;
+}
+
+.cake-blow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cake-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 209, 102, 0.14);
+  border: 1px solid rgba(255, 209, 102, 0.4);
+  color: #ffe8a3;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.cake-done-row {
+  display: flex;
+  gap: 10px;
+}
+
+/* Section 2: Full-Screen 3-Photo Looping Slideshow (3s per photo, GPU-composited) */
+.gallery-full-section {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  scroll-snap-align: start;
+  background: #0b0704;
+  overflow: hidden;
+}
+
+.gallery-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.gallery-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gallery-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.gallery-ambient-bg {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(26px) brightness(0.42);
+  transform: translateZ(0);
+}
+
+.gallery-photo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .gallery-ambient-bg {
+    display: none;
+  }
+
+  .gallery-photo {
+    object-fit: cover;
+    object-position: center 20%;
+  }
+}
+
+.gallery-slide.is-active .gallery-photo {
+  animation: kenBurnsZoom 3.2s ease-out both;
+}
+
+@keyframes kenBurnsZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.045); }
+}
+
+.gallery-bottom-bar {
+  position: absolute;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.gallery-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gallery-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 232, 163, 0.35);
+  cursor: pointer;
+  transition: width 0.28s ease, background 0.28s ease;
+}
+
+.gallery-dot.active {
+  width: 26px;
+  background: #ffd166;
+}
+
+.gallery-nav-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Section 3: Full-Screen Looping Birthday Video (single hardware-accelerated player) */
+.video-full-section {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  scroll-snap-align: start;
+  background: radial-gradient(circle at center, #241608 0%, #090603 78%);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.video-main-player {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transform: translateZ(0);
+}
+
+.video-controls-bar {
+  position: absolute;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.video-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(18, 12, 6, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 214, 102, 0.42);
+  color: #fff3cc;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.video-pill-btn.accent {
+  background: linear-gradient(135deg, #ffd166, #ff9f1c);
+  color: #211204;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+/* ================= MOBILE & RESPONSIVE MEDIA QUERIES ================= */
+@media (max-width: 640px) {
+  .gate-card-3d,
+  .wish-note-card,
+  .for-us-note-card,
+  .for-us-modal-card,
+  .cake-modal-card {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .hero-bottom-controls,
+  .video-controls-bar,
+  .gallery-nav-row,
+  .for-us-controls-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: max-content;
+    max-width: 94vw;
+    gap: 7px;
+  }
+
+  .video-pill-btn,
+  .scroll-down-pill,
+  .cut-cake-pill {
+    padding: 7px 13px;
+    font-size: 0.78rem;
+    gap: 5px;
+  }
+
+  .neon-birthday-banner {
+    top: clamp(14px, 4.5dvh, 42px);
+    padding: 8px 12px;
+  }
+
+  .wish-note-section {
+    padding: 20px 12px 68px;
+  }
+
+  .wish-note-card,
+  .for-us-note-card {
+    max-height: calc(100dvh - 86px);
+    overflow-y: auto;
+    border-radius: 22px;
+    padding: 18px 16px;
+  }
+
+  .for-us-note-section {
+    padding: 54px 12px 24px;
+  }
+
+  .for-us-rhyme-box {
+    padding: 12px 14px;
+  }
+
+  .cake-modal-card {
+    padding: 20px 14px 18px;
+    border-radius: 24px;
+  }
+
+  .cake-ceremony-stage {
+    height: 245px;
+    transform: scale(0.9);
+    transform-origin: center bottom;
+  }
+
+  .for-us-little-btn {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    right: 12px;
+  }
+}
+
+@media (max-height: 680px) {
+  .gate-wrapper {
+    padding-top: 14px;
+  }
+
+  .gate-card-3d {
+    padding: 16px 18px;
+  }
+
+  .gate-title {
+    margin: 8px 0 12px;
+    font-size: 1.4rem;
+  }
+
+  .neon-birthday-banner {
+    top: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-slide.is-active .gallery-photo,
+  .scroll-down-pill,
+  .candle-21-flame {
+    animation: none;
+  }
+}
