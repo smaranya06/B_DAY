@@ -34,7 +34,19 @@ pnpm-debug.log*
 Thumbs.db
 desktop.ini
 
-# Cache & test coverage
+# Cache, temp & test coverage
 .vite/
+.cache/
+.turbo/
+.eslintcache
 coverage/
+tmp/
+temp/
 *.local
+*.tsbuildinfo
+*.bak
+*.orig
+
+# Hosting CLI folders
+.vercel/
+.netlify/
