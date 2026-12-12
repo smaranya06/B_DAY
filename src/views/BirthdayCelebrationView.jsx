@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { ArrowDown, ArrowUp, CakeSlice, Lock, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { ArrowDown, ArrowUp, CakeSlice, Sparkles, Volume2, VolumeX } from 'lucide-react';
 import { BIRTHDAY_CONFIG } from '../models/birthdayConfig';
 import { playPopperBlastSound } from '../controllers/audioController';
 import { useScrollVideoController } from '../controllers/useScrollVideoController';
@@ -228,10 +228,9 @@ export default function BirthdayCelebrationView({ forUs }) {
           type="button"
           className="for-us-little-btn"
           onClick={forUs.openModal}
-          aria-label="For us secret page"
+          aria-label="Secret page"
         >
-          <Lock size={12} />
-          <span>for us</span>
+          <span>c</span>
         </button>
 
         {forUs.modalOpen && (
