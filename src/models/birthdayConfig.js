@@ -34,7 +34,7 @@ export const BIRTHDAY_CONFIG = {
   galleryIntervalMs: 3000,
   videoSrc: './ankita-birthday.mp4',
   defaultSoundOn: true,
-  wishNoteTitle: 'For You, Ankita 🎂',
+  wishNoteTitle: 'With Love From Family & Friends 🎂',
   wishNoteText:
-    'Happy 21st Birthday, Ankita! Honestly, I am so glad to have you in my life. You always know how to make normal days feel fun and make everyone around you smile without even trying. Thank you for all the good talks, random jokes, and memories we have shared so far. Now that you are turning 21, I really hope this year gives you everything you have been working and wishing for. Stay happy, stay healthy, and never change the way you care about people. Enjoy your day to the fullest, eat lots of cake, and have the best birthday ever!',
+    'Happy 21st Birthday, Ankita! Watching you grow into the kind, bright, and strong girl you are today makes us so proud. From Mom and Dad’s endless love and blessings to all the fun talks, jokes, and memories with your friends, you mean so much to every one of us. Thank you for always filling our lives with smiles, care, and warmth. As you turn 21, we truly wish you good health, success, and everything you have been hoping for. Keep smiling just like this, and enjoy every moment today! Lots of love always, from Mom, Dad, and all your friends!',
 };
